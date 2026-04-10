@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Clinic | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body class="dashboard-body">
+    <nav class="sidebar glass-panel">
+        <div class="sidebar-header">
+            <h3>DentalClinic</h3>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-target="view-dashboard" class="active">Dashboard</a></li>
+            <li><a href="#" data-target="view-add-patient">Add Patient</a></li>
+            <li><a href="#" data-target="view-patients">Patients List</a></li>
+            <li><a href="#" data-target="view-appointments">Appointments</a></li>
+            <li><a href="#" data-target="view-settings">Settings</a></li>
+        </ul>
+        <div class="sidebar-footer" style="margin-top:auto;">
+            <button id="logoutBtn" class="btn btn-danger btn-block">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="topbar glass-panel">
+            <div class="topbar-left">
+                <h2 id="pageTitle">Dashboard Summary</h2>
+            </div>
+            <div class="topbar-right">
+                <button id="themeToggle" class="btn btn-icon" title="Toggle Theme">🌓</button>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <h4>Total Patients</h4>
+                        <div class="metric-value" id="metricTotalPatients">0</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <h4>Total Income</h4>
+                        <div class="metric-value" id="metricTotalIncome">$0</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <h4>Monthly Income</h4>
+                        <div class="metric-value" id="metricMonthlyIncome">$0</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <h4>Today's Appts</h4>
+                        <div class="metric-value" id="metricTodayAppts">0</div>
+                    </div>
+                </div>
+                
+                <div class="recent-patients glass-panel mt-4">
+                    <h3>Recent Patients</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Diagnosis</th>
+                                <th>Visit Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentPatientsTable">
+                            <!-- JS injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Patient View -->
+            <section id="view-add-patient" class="view-section">
+                <div class="glass-panel form-container">
+                    <h3>Register New Patient</h3>
+                    <form id="addPatientForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" name="age" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select name="gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Visit Date</label>
+                                <input type="date" name="visit_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Amount ($)</label>
+                                <input type="number" step="0.01" name="payment_amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Next Appointment (Optional)</label>
+                                <input type="date" name="appointment_date">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Diagnosis Detail</label>
+                                <textarea name="diagnosis" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button type="submit" class="btn btn-primary">Save Patient</button>
+                        </div>
+                        <div id="addPatientMsg" class="mt-2 text-sm"></div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Patients List View -->
+            <section id="view-patients" class="view-section">
+                <div class="glass-panel table-container">
+                    <div class="table-header">
+                        <h3>Patients</h3>
+                        <div class="filters">
+                            <input type="date" id="filterPatientDate">
+                            <button id="btnFilterPatients" class="btn btn-secondary">Filter</button>
+                            <button id="btnClearFilterPatients" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                    <table class="data-table mt-2">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age/Sex</th>
+                                <th>Visit Date</th>
+                                <th>Payment</th>
+                                <th>Diagnosis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Appointments View -->
+            <section id="view-appointments" class="view-section">
+                <div class="glass-panel table-container">
+                    <div class="table-header">
+                        <h3>Appointments</h3>
+                        <div class="filters">
+                            <input type="date" id="filterApptDate">
+                            <button id="btnFilterAppts" class="btn btn-secondary">Filter</button>
+                            <button id="btnClearFilterAppts" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                    <table class="data-table mt-2">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Appt Date</th>
+                                <th>Previous Diagnosis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="apptsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view-section">
+                <div class="glass-panel form-container">
+                    <h3>Update Credentials</h3>
+                    <form id="updateCredForm">
+                        <div class="form-group mt-2">
+                            <label>Current Password</label>
+                            <input type="password" name="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Username</label>
+                            <input type="text" name="newUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" name="newPassword" required>
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button type="submit" class="btn btn-primary">Update Details</button>
+                        </div>
+                        <div id="settingsMsg" class="mt-2 text-sm"></div>
+                    </form>
+                </div>
+                
+                <div class="glass-panel form-container mt-4">
+                    <h3>Data Management</h3>
+                    <p>Export all patient records as PDF and reset the patient database for the new cycle.</p>
+                    <button id="btnExportReset" class="btn btn-danger mt-2">Export Data & Reset System</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
